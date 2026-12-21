@@ -1,0 +1,151 @@
+
+# IMAGE PROCESSOR USING PILLOW
+# CODTECH TASK 4
+
+from PIL import Image, ImageFilter
+import os
+
+# Open Image
+def open_image():
+    global img
+
+    path = input("Enter image file path: ")
+
+    try:
+        img = Image.open(path)
+        print("\nImage opened successfully!")
+        print("Image Size:", img.size)
+        print("Image Format:", img.format)
+
+    except Exception as e:
+        print("Error opening image:", e)
+
+
+# Resize Image
+def resize_image():
+    global img
+
+    if img is None:
+        print("Please open an image first!")
+        return
+
+    width = int(input("Enter new width: "))
+    height = int(input("Enter new height: "))
+
+    img = img.resize((width, height))
+    print("Image resized successfully!")
+
+
+# Rotate Image
+def rotate_image():
+    global img
+
+    if img is None:
+        print("Please open an image first!")
+        return
+
+    angle = float(input("Enter rotation angle: "))
+
+    img = img.rotate(angle, expand=True)
+    print("Image rotated successfully!")
+
+
+# Convert to Grayscale
+def grayscale_image():
+    global img
+
+    if img is None:
+        print("Please open an image first!")
+        return
+
+    img = img.convert("L")
+    print("Image converted to grayscale!")
+
+
+# Apply Blur Filter
+def blur_image():
+    global img
+
+    if img is None:
+        print("Please open an image first!")
+        return
+
+    img = img.filter(ImageFilter.BLUR)
+    print("Blur filter applied successfully!")
+
+
+# Apply Sharpen Filter
+def sharpen_image():
+    global img
+
+    if img is None:
+        print("Please open an image first!")
+        return
+
+    img = img.filter(ImageFilter.SHARPEN)
+    print("Sharpen filter applied successfully!")
+
+
+# Save Image
+def save_image():
+    global img
+
+    if img is None:
+        print("Please open an image first!")
+        return
+
+    path = input("Enter output file name (example: output.png): ")
+
+    try:
+        img.save(path)
+        print("Image saved successfully!")
+
+    except Exception as e:
+        print("Error saving image:", e)
+
+
+# Main Program
+img = None
+
+while True:
+    print("\n================================")
+    print("       IMAGE PROCESSOR")
+    print("================================")
+    print("1. Open Image")
+    print("2. Resize Image")
+    print("3. Rotate Image")
+    print("4. Convert to Grayscale")
+    print("5. Apply Blur Filter")
+    print("6. Apply Sharpen Filter")
+    print("7. Save Image")
+    print("8. Exit")
+
+    choice = input("\nEnter your choice: ")
+
+    if choice == "1":
+        open_image()
+
+    elif choice == "2":
+        resize_image()
+
+    elif choice == "3":
+        rotate_image()
+
+    elif choice == "4":
+        grayscale_image()
+
+    elif choice == "5":
+        blur_image()
+
+    elif choice == "6":
+        sharpen_image()
+
+    elif choice == "7":
+        save_image()
+
+    elif choice == "8":
+        print("Thank you for using Image Processor!")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
