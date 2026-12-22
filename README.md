@@ -1,20 +1,18 @@
-# Image-Processor-Pillow
-Image Processing Application using Python Pillow
-Image Processor Using Pillow
+Image Processor
 
 Project Description
 
-Image Processor is a Python-based application developed using the Pillow library. It is used to perform different image-processing operations.
+This project is a Python-based Image Processor developed using the Pillow library. It allows users to perform basic image-processing operations.
 
 Features
 
-- Open images
-- Resize images
-- Rotate images
-- Convert images to grayscale
+- Open an image
+- Resize an image
+- Rotate an image
+- Convert an image to grayscale
 - Apply blur filter
 - Apply sharpen filter
-- Save processed images
+- Save the processed image
 
 Technologies Used
 
@@ -27,12 +25,13 @@ pip install pillow
 
 How to Run
 
-1. Install Python.
-2. Install the Pillow library.
-3. Save the code as image_processor.py.
-4. Run the program.
-5. Select the required image-processing operation.
+1. Install the Pillow library.
+2. Open the Python file.
+3. Run "image_processor.py".
+4. Select the required image operation.
 
-Developed By
+Internship Details
 
-Maanasa S
+- Internship Provider: CODTECH IT Solutions
+- Intern ID: CIS612
+- Task: Task 4 – Image Processor
